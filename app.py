@@ -384,7 +384,18 @@ def apply_app_styles() -> None:
 def render_sidebar() -> None:
     """Menampilkan identitas workspace dan navigasi tahap pertama."""
     logo_path = Path(__file__).resolve().parent / "assets" / "logo.png"
-    logo_data = base64.b64encode(logo_path.read_bytes()).decode("ascii")
+    from pathlib import Path
+import base64
+
+logo_path = Path(__file__).resolve().parent / "assets" / "logo.png"
+
+if logo_path.is_file():
+    logo_data = base64.b64encode(
+        logo_path.read_bytes()
+    ).decode("ascii")
+else:
+    logo_data = None
+    st.warning("File logo tidak ditemukan: assets/logo.png")
     with st.sidebar:
         st.markdown(
             f"""
