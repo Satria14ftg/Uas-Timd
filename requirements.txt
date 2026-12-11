@@ -1,0 +1,22 @@
+# GEOLOGIC — dependency runtime.
+
+# Antarmuka dan tabel data
+streamlit>=1.40,<2.0
+pandas>=2.2
+numpy>=2.1
+
+# Peta, koordinat, dan data geospasial
+folium>=0.18
+streamlit-folium>=0.24
+pyproj>=3.7
+rasterio>=1.4
+geopandas>=1.0
+
+# Plot dan analisis orientasi geologi
+matplotlib>=3.9
+mplstereonet>=0.6
+
+# Ekspor workbook, PDF, dan pengolahan foto
+openpyxl>=3.1
+reportlab>=4.2
+Pillow>=11.0
