@@ -422,7 +422,18 @@ logo_path = Path(__file__).resolve().parent / "assets" / "logo.png"
 
 if logo_path.is_file():
     logo_data = base64.b64encode(
+        from pathlib import Path
+import base64
+
+logo_path = Path(__file__).resolve().parent / "assets" / "logo.png"
+
+if logo_path.is_file():
+    logo_data = base64.b64encode(
         logo_path.read_bytes()
+    ).decode("ascii")
+else:
+    logo_data = None
+    st.warning("File logo tidak ditemukan: assets/logo.png")
     ).decode("ascii")
 else:
     logo_data = None
