@@ -381,152 +381,62 @@ def apply_app_styles() -> None:
 
 
 # TAHAP 1.3 : Sidebar navigasi
+
 def render_sidebar() -> None:
     """Menampilkan identitas workspace dan navigasi tahap pertama."""
+
     logo_path = Path(__file__).resolve().parent / "assets" / "logo.png"
-    from pathlib import Path
-import base64
 
-logo_path = Path(__file__).resolve().parent / "assets" / "logo.png"
+    # Periksa apakah file logo tersedia
+    if logo_path.is_file():
+        logo_data = base64.b64encode(
+            logo_path.read_bytes()
+        ).decode("ascii")
 
-if logo_path.is_file():
-    logo_data = base64.b64encode(
-        logo_path = Path(__file__).resolve().parent / "assets" / "logo.png"
+        logo_html = (
+            f'<img src="data:image/png;base64,{logo_data}" '
+            'alt="GEOLOGIC">'
+        )
+    else:
+        # Gunakan ikon pengganti jika logo tidak ditemukan
+        logo_html = "⛰️"
 
-if logo_path.is_file():
-    from pathlib import Path
-import base64
-
-logo_path = Path(__file__).resolve().parent / "assets" / "logo.png"
-
-if logo_path.is_file():
-    logo_data = base64.b64encode(
-       from pathlib import Path
-import base64
-
-logo_path = Path(__file__).resolve().parent / "assets" / "logo.png"
-
-if logo_path.is_file():
-    logo_data = base64.b64encode(
-        from pathlib import Path
-import base64
-
-logo_path = Path(__file__).resolve().parent / "assets" / "logo.png"
-
-if logo_path.is_file():
-    logo_data = base64.b64encode(
-        from pathlib import Path
-import base64
-
-logo_path = Path(__file__).resolve().parent / "assets" / "logo.png"
-
-if logo_path.is_file():
-    logo_data = base64.b64encode(
-        from pathlib import Path
-import base64
-
-logo_path = Path(__file__).resolve().parent / "assets" / "logo.png"
-
-if logo_path.is_file():
-    logo_data = base64.b64encode(
-        lfrom pathlib import Path
-import base64
-
-logo_path = Path(__file__).resolve().parent / "assets" / "logo.png"
-
-if logo_path.is_file():
-    logo_data = base64.b64encode(
-        from pathlib import Path
-import base64
-
-logo_path = Path(__file__).resolve().parent / "assets" / "logo.png"
-
-if logo_path.is_file():
-    logo_data = base64.b64encode(
-        from pathlib import Path
-import base64
-
-logo_path = Path(__file__).resolve().parent / "assets" / "logo.png"
-
-if logo_path.is_file():
-    logo_data = base64.b64encode(
-        logo_path.read_bytes()
-    ).decode("ascii")
-else:
-    logo_data = None
-    st.warning("File logo tidak ditemukan: assets/logo.png")
-    ).decode("ascii")
-else:
-    logo_data = None
-    st.warning("File logo tidak ditemukan: assets/logo.png")
-    ).decode("ascii")
-else:
-    logo_data = None
-    st.warning("File logo tidak ditemukan: assets/logo.png")
-    ).decode("ascii")
-else:
-    logo_data = None
-    st.warning("File logo tidak ditemukan: assets/logo.png")
-    ).decode("ascii")
-else:
-    logo_data = None
-    st.warning("File logo tidak ditemukan: assets/logo.png")
-    ).decode("ascii")
-else:
-    logo_data = None
-    st.warning("File logo tidak ditemukan: assets/logo.png")
-    ).decode("ascii")
-else:
-    logo_data = None
-    st.warning("File logo tidak ditemukan: assets/logo.png")
-    ).decode("ascii")
-else:
-    logo_data = None
-    st.warning("File logo tidak ditemukan: assets/logo.png")
-    ).decode("ascii")
-else:
-    logo_data = None
-    st.warning("File logo tidak ditemukan: assets/logo.png")logo_path = Path(__file__).resolve().parent / "assets" / "logo.png"
-
-if logo_path.is_file():
-    logo_data = base64.b64encode(
-        logo_path.read_bytes()
-    ).decode("ascii")
-else:
-    logo_data = None
-    st.warning("File logo tidak ditemukan: assets/logo.png")
-    ).decode("ascii")
-else:
-    logo_data = None
-    st.warning("File logo tidak ditemukan: assets/logo.png")
     with st.sidebar:
         st.markdown(
             f"""
             <div class="geo-brand">
                 <div class="geo-brand-mark">
-                    <img src="data:image/png;base64,{logo_data}" alt="GEOLOGIC">
+                    {logo_html}
                 </div>
                 <div>
                     <div class="geo-brand-name">GEOLOGIC</div>
                     <div class="geo-brand-caption">FIELD MAPPING</div>
                 </div>
             </div>
+
             <div class="geo-sidebar-label">WORKSPACE</div>
+
             <div class="geo-sidebar-project">
                 <strong>Proyek Pemetaan</strong><br>
                 <span>Workspace lapangan · 2026</span>
             </div>
+
             <div class="geo-sidebar-label">MENU UTAMA</div>
             """,
             unsafe_allow_html=True,
         )
+
         st.markdown(
             """
             <div class="geo-sidebar-label">MODUL PEMETAAN</div>
             """,
             unsafe_allow_html=True,
         )
-        st.caption("Pilih halaman dari menu navigasi Streamlit di atas.")
+
+        st.caption(
+            "Pilih halaman dari menu navigasi Streamlit di atas."
+        )
+
         st.markdown(
             """
             <div class="geo-sidebar-status">
@@ -536,8 +446,6 @@ else:
             """,
             unsafe_allow_html=True,
         )
-
-
 # AKHIR TAHAP 1.3 : Sidebar navigasi
 
 
